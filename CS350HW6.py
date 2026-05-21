@@ -21,155 +21,213 @@ For this homework a main calling routine that tests your function on at least on
 '''
 
 '''GOAL: Given an integer target, return true if target is in matrix, or false otherwise.'''
-
 def main(): 
-    test1 = [ 
-        [1, 3, 5, 7],
-        [10, 11, 16, 20],
-        [23, 30, 34, 60],
+    # ---------------------------------------------------------
+    # TEST CASE 1
+    # ---------------------------------------------------------
+    n1 = 11
+    ans1 = [11]
+    adj1 = [
+        [9],                # Node 0
+        [2, 5, 7],          # Node 1
+        [1, 3, 5, 6, 8],    # Node 2
+        [2, 6],             # Node 3
+        [5, 8, 9],          # Node 4
+        [1, 2, 4],          # Node 5
+        [2, 3],             # Node 6
+        [1],                # Node 7
+        [2, 4],             # Node 8
+        [4, 10],            # Node 9
+        [9, 0]              # Node 10
     ]
-    target1 = 3# Expected: True
-
-    # Standard Case: Target does not exist
-    test2 = [
-        [1, 3, 5, 7],
-        [10, 11, 16, 20],
-        [23, 30, 34, 60],
-    ]
-    target2 = 13 # Expected: False
-
-    # Edge Case: Single element (Target Found)
-    test3 = [[5]]
-    target3 = 5 # Expected: True
-
-    # Edge Case: Single element (Target Not Found)
-    test4 = [[5]]
-    target4 = 2 # Expected: False
-
-    # Edge Case: Target is the very first or very last element
-    test5 = [
-        [1, 2, 3],
-        [4, 5, 6],
-        [7, 8, 9]
-    ]
-    target5 = 1 # Expected: True
-    test6 = [
-        [1, 2, 3],
-        [4, 5, 6],
-        [7, 8, 9]
-    ]
-    target6 = 9   # Expected: True
-
-    # Edge Case: Target is larger than the entire matrix
-    test7 = [
-        [1, 5, 9],
-        [11, 15, 20]
-    ]
-    target7 = 30 # Expected: False
-
-    # Edge Case: Single Row / Single Column
-    test8 = [[1, 3, 5, 7, 9]]
-    target8 = 7 # Expected: True
-
-    test9 = [[1], [3], [5], [7], [9]]
-    target9 = 4 # Expected: False
-
-    # Edge Case: Matrix with negative numbers
-    test10 = [
-        [-10, -8, -5],
-        [-2, 0, 3],
-        [7, 10, 15]
-    ]
-    target10 = -8 # Expected: True
-
-    test_input = [test1, test2, test3, test4, test5, test6, test7, test8, test9, test10]
-    test_target = [target1, target2, target3, target4, target5, target6, target7, target8, target9, target10]
-    test_ans = [
-        True,   # test1: 3 is in the matrix
-        False,  # test2: 13 is missing
-        True,   # test3: 5 is the only element
-        False,  # test4: 2 is missing from [5]
-        True,   # test5: 1 is the first element
-        True,   # test6: 9 is the last element
-        False,  # test7: 30 is out of bounds (high)
-        True,   # test8: 7 is in the single row
-        False,  # test9: 4 is missing from the single column
-        True    # test10: -8 is in the negative matrix
+    mat1 = [ 
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], 
+        [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0], 
+        [0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0], 
+        [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0], 
+        [0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0], 
+        [0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0], 
+        [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0], 
+        [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0], 
+        [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1], 
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0] 
     ]
 
-    i = 0
-    for i in range(len(test_input)):
+    # ---------------------------------------------------------
+    # TEST CASE 2
+    # ---------------------------------------------------------
+    n2 = 6
+    ans2 = [3, 3]
+    adj2 = [
+        [5],       # Node 0
+        [5],       # Node 1
+        [3, 4],    # Node 2
+        [2, 4],    # Node 3
+        [2, 3],    # Node 4
+        [0, 1]     # Node 5
+    ]
+    mat2 = [ 
+        [0, 0, 0, 0, 0, 1], 
+        [0, 0, 0, 0, 0, 1], 
+        [0, 0, 0, 1, 1, 0], 
+        [0, 0, 1, 0, 1, 0], 
+        [0, 0, 1, 1, 0, 0], 
+        [1, 1, 0, 0, 0, 0] 
+    ]
 
-        #print("test", i, ":", test_input[i])
-        ans = search_matrix_good(test_input[i], test_target[i])
-        #print("shortest sum path", i, ":", temp)
-        #print("shortest sum", i, ":", my_sum)
+    # ---------------------------------------------------------
+    # TEST CASE 3
+    # ---------------------------------------------------------
+    n3 = 10
+    ans3 = [6, 4]
+    adj3 = [
+        [7],             # Node 0
+        [3, 5],          # Node 1
+        [4],             # Node 2
+        [1, 5],          # Node 3
+        [2, 7],          # Node 4
+        [1, 3, 6],       # Node 5
+        [5],             # Node 6
+        [0, 4, 8, 9],    # Node 7
+        [7],             # Node 8
+        [7]              # Node 9
+    ]
+    mat3 = [ 
+        [0, 0, 0, 0, 0, 0, 0, 1, 0, 0], 
+        [0, 0, 0, 1, 0, 1, 0, 0, 0, 0], 
+        [0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+        [0, 1, 0, 0, 0, 1, 0, 0, 0, 0], 
+        [0, 0, 1, 0, 0, 0, 0, 1, 0, 0], 
+        [0, 1, 0, 1, 0, 0, 1, 0, 0, 0], 
+        [0, 0, 0, 0, 0, 1, 0, 0, 0, 0], 
+        [1, 0, 0, 0, 1, 0, 0, 0, 1, 1], 
+        [0, 0, 0, 0, 0, 0, 0, 1, 0, 0], 
+        [0, 0, 0, 0, 0, 0, 0, 1, 0, 0]
+    ]
 
-        #print("correct shortest sum path", i, ":", row)
-        print("test", i + 1, ":")
-        if ans == test_ans[i]:
-            print(ans)
-            print("GOOD")
-        else:
-            print(ans)
-            print("BAD")
-        #i += 1
-    return
+    # ---------------------------------------------------------
+    # TEST CASE 4
+    # ---------------------------------------------------------
+    n4 = 11
+    ans4 = [11]
+    adj4 = [
+        [1],                               # Node 0
+        [0, 2, 3, 4, 5, 6, 7, 8, 9, 10],   # Node 1
+        [1],                               # Node 2
+        [1],                               # Node 3
+        [1],                               # Node 4
+        [1],                               # Node 5
+        [1],                               # Node 6
+        [1],                               # Node 7
+        [1],                               # Node 8
+        [1],                               # Node 9
+        [1]                                # Node 10
+    ]
+    mat4 = [ 
+        [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1], 
+        [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], 
+        [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], 
+        [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], 
+        [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], 
+        [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], 
+        [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], 
+        [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], 
+        [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], 
+        [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0] 
+    ]
 
-def search_matrix_good(matrix, target):
-    if not matrix or not matrix[0]:
-        return False
+    # ---------------------------------------------------------
+    # TEST CASE 5
+    # ---------------------------------------------------------
+    n5 = 9
+    ans5 = [3, 4, 2]
+    adj5 = [
+        [1],          # Node 0
+        [0, 2],       # Node 1
+        [1],          # Node 2
+        [4, 5, 6],    # Node 3
+        [3],          # Node 4
+        [3],          # Node 5
+        [3],          # Node 6
+        [8],          # Node 7
+        [7]           # Node 8
+    ]
+    mat5 = [
+        [0, 1, 0, 0, 0, 0, 0, 0, 0],
+        [1, 0, 1, 0, 0, 0, 0, 0, 0],
+        [0, 1, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 1, 1, 1, 0, 0], 
+        [0, 0, 0, 1, 0, 0, 0, 0, 0],
+        [0, 0, 0, 1, 0, 0, 0, 0, 0], 
+        [0, 0, 0, 1, 0, 0, 0, 0, 0], 
+        [0, 0, 0, 0, 0, 0, 0, 0, 1], 
+        [0, 0, 0, 0, 0, 0, 0, 1, 0] 
+    ]
 
-    rows = len(matrix)
-    cols = len(matrix[0])
-    
-    # Define the range for binary search across the entire matrix
-    low = 0
-    high = (rows * cols) - 1
+    # ---------------------------------------------------------
+    # TEST CASE 6
+    # ---------------------------------------------------------
+    n6 = 13
+    ans6 = [4, 2, 3, 1, 3]
+    adj6 = [
+        [1, 3],      # Node 0
+        [0, 2],      # Node 1
+        [1, 3],      # Node 2
+        [0, 2],      # Node 3
+        [5],         # Node 4
+        [4],         # Node 5
+        [7, 8],      # Node 6
+        [6, 8],      # Node 7
+        [6, 7],      # Node 8
+        [],          # Node 9
+        [11],        # Node 10
+        [10, 12],    # Node 11
+        [11]         # Node 12
+    ]
+    mat6 = [ 
+        [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], 
+        [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 
+        [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], 
+        [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0], 
+        [0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0], 
+        [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0], 
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], 
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1], 
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0] 
+    ]
 
-    while low <= high:
-        mid = (low + high) // 2
+    # Combine into iterable lists
+    test_n = [n1, n2, n3, n4, n5, n6]
+    test_adj = [adj1, adj2, adj3, adj4, adj5, adj6]
+    test_mat = [mat1, mat2, mat3, mat4, mat5, mat6]
+    test_ans = [ans1, ans2, ans3, ans4, ans5, ans6]
+
+    # Testing Loop
+    for i in range(len(test_n)):
+        print(f"--- Test {i + 1} ---")
         
-        # Map the 1D 'mid' index to 2D row and column
-        mid_val = matrix[mid // cols][mid % cols]
-
-        if mid_val == target:
-            return True
-        elif mid_val < target:
-            low = mid + 1
+        # Call your algorithm here using test_adj[i]
+        ans = my_graph_algorithm(test_n[i], test_adj[i])
+        
+        # Comparing sorted arrays just in case your graph traversal 
+        # finds connected components in a different order
+        if sorted(ans) == sorted(test_ans[i]):
+            print(f"Output: {ans}")
+            print("GOOD\n")
         else:
-            high = mid - 1
-            
-    return False
+            print(f"Output:   {ans}")
+            print(f"Expected: {test_ans[i]}")
+            print("BAD\n")
 
-def search_matrix(input, target):
-    i = 1
-    for i in range(len(input)):
-        if target < input[i][0]:
-            return binary_search_wrapper(input[i-1], len(input[i-1]), target)
-        i += 1
-    return False
-
-def binary_search_wrapper(data, n, target):
-    if not data: return False
-
-    low = 0
-    high = n-1
-    return binary_search(data, low, high, target)
-
-def binary_search(data, low, high, target):
-    mid = (low+high)//2
-
-    if data[mid] == target:
-        return True
-    
-    if data[low] == data[high]:
-        return False
-#check if target is in the left or right list
-    if target < data[mid]:#if target is in the left 
-        return binary_search(data, low, mid, target)#check the left list
-    else:#if target is in the right
-        return binary_search(data, mid+1, high, target)#check the right list
+def my_graph_algorithm(n, adj_list):
+    # Dummy return so the script runs out of the box
+    return []
 
 if __name__ == "__main__":
     main()
