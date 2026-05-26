@@ -20,7 +20,9 @@ E is the cardinality (number) of Edges in the graph.
 For this homework a main calling routine that tests your function on at least one example graph is required.
 '''
 
-'''GOAL: Given an integer target, return true if target is in matrix, or false otherwise.'''
+'''GOAL: return an array (or Python List) storing the sizes (number of nodes) of each component found, 
+in the order in which they were found. The size of this array (or Python List) tells you how many 
+connected components exist, and the values stored in the array tell you how many nodes are in each.'''
 def main(): 
     # ---------------------------------------------------------
     # TEST CASE 1
@@ -212,22 +214,105 @@ def main():
     for i in range(len(test_n)):
         print(f"--- Test {i + 1} ---")
         
-        # Call your algorithm here using test_adj[i]
-        ans = my_graph_algorithm(test_n[i], test_adj[i])
+        ans1 = mat_DPF(test_mat[i], len(test_mat[i][0]))
+        ans2 = adj_DPF(test_adj[i], len(test_adj[i]))
         
         # Comparing sorted arrays just in case your graph traversal 
         # finds connected components in a different order
-        if sorted(ans) == sorted(test_ans[i]):
-            print(f"Output: {ans}")
+        if sorted(ans1) == sorted(ans2) == sorted(test_ans[i]):
+            print(f"Output1: {ans1}")
+            print(f"Output2: {ans2}")
             print("GOOD\n")
         else:
-            print(f"Output:   {ans}")
+            print(f"Output1:   {ans1}")
+            print(f"Output2:   {ans2}")
             print(f"Expected: {test_ans[i]}")
             print("BAD\n")
 
-def my_graph_algorithm(n, adj_list):
-    # Dummy return so the script runs out of the box
-    return []
+def mat_DPF(adj_mat, total_nodes):
+    visited = [False] * total_nodes
+    component_sizes = []
+
+    # Loop through every single node in the graph
+    for start_node in range(total_nodes):
+        # If it's unvisited, we've found a brand new connected component
+        if visited[start_node] == False:
+            component = dfs_mat(adj_mat, total_nodes, start_node, visited)
+            component_sizes.append(len(component))
+    return component_sizes
+
+def dfs_mat(adj_matrix, total_nodes, start_node, visited):
+
+    order = []
+    #make my empty stack
+    stack = []
+    #push start node to the stack
+    stack.append(start_node)
+
+    #Start the DFS loop
+    while stack:
+        current_node = stack.pop() #grabs from the end
+        if visited[current_node] == False:
+            #this current_node has not yet been visited
+            #visit the node
+            visited[current_node] = True
+            order.append(current_node)
+
+            #loop over the neighbors and push all unvisited to the stack
+            #----THIS IS THE SECTION DIFFERENT FROM AN ADJACENCY LIST----#
+            #row we want to iterate is the adjacency matrix at current node
+            neighbor = 0 #each column is a potential neighbor node
+            while neighbor < total_nodes: #row and column length will always be total_nodes
+                if visited[neighbor] == False and adj_matrix[current_node][neighbor] == 1:
+                    #if this element is a 1, it is a neighbor or current
+                    #append it if it is unvisited
+                    stack.append(neighbor)
+                neighbor += 1
+
+    return order
+    
+def adj_DPF(adj_list, total_nodes):
+    visited = [False] * total_nodes
+    component_sizes = []
+
+    # Loop through every single node in the graph
+    for start_node in range(total_nodes):
+        # If it's unvisited, we've found a brand new connected component
+        if visited[start_node] == False:
+            component = dfs_adj(adj_list, start_node, visited)
+            component_sizes.append(len(component))
+    
+    return component_sizes
+
+def dfs_adj(adj_list, start_node, visited):
+
+    order = []
+    #make my empty stack
+    stack = []
+    #push start node to the stack
+    stack.append(start_node)
+
+    #Start the DFS loop
+    while stack:
+        current_node = stack.pop() #grabs from the end
+        if visited[current_node] == False:
+            #this current_node has not yet been visited
+            #visit the node
+            visited[current_node] = True
+            order.append(current_node)
+
+            #loop over the neighbors and push all unvisited to the stack
+            neighbor_list = adj_list[current_node]
+            length_neighbor_list = len(neighbor_list)
+            index = 0
+            while index < length_neighbor_list:
+                neighbor = neighbor_list[index]
+                if visited[neighbor] == False:
+                    stack.append(neighbor)
+                index += 1
+
+    return order
 
 if __name__ == "__main__":
+
     main()
